@@ -17,11 +17,12 @@ jobs:
       - name: Upload website by FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
+          port: 21
+          protocol: ftp
+          timeout: 180000
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          port: 21
           local-dir: ./
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           exclude: |
