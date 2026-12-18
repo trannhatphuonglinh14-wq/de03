@@ -1,0 +1,34 @@
+services:
+  web:
+    image: nhatlinh5522/de03-bookstore:1.0
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: bookstore
+      DB_USER: labuser
+      DB_PASSWORD: labpass123
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    command: --sql-mode=NO_ENGINE_SUBSTITUTION
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass123
+      MYSQL_DATABASE: bookstore_vn
+      MYSQL_USER: labuser
+      MYSQL_PASSWORD: labpass123
+    volumes:
+      - bookstore_data:/var/lib/mysql
+      - ./database/bookstore_vn.sql:/docker-entrypoint-initdb.d/01-bookstore.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  bookstore_data:
