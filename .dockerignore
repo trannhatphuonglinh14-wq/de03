@@ -1,0 +1,7 @@
+.git
+.github
+database
+config.local.php
+docker-compose.yml
+Dockerfile
+README.md
